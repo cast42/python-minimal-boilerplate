@@ -9,7 +9,7 @@ This template ships with:
 - Dependency management via [uv](https://docs.astral.sh/uv/)
 - Automation using [`just`](https://github.com/casey/just)
 - Quality gates powered by Ruff, Ty, and pytest
-- Supply chain safeguards through `uv audit` and the `pyproject.toml` `exclude-newer = "7 days"` default cooldown. Ruff, Zensical, and the uv build backend have explicit cooldown exceptions for the latest release update
+- Supply chain safeguards through `uv audit` and the `pyproject.toml` `exclude-newer = "7 days"` default cooldown. Ruff, Ty, Zensical, its UI package, and the uv build backend have explicit cooldown exceptions for the latest release update
 - Structured logging delivered through [Pydantic Logfire](https://pydantic.dev/logfire)
 
 ## Getting Started
@@ -24,15 +24,11 @@ just docs    # build documentation and fail on warnings
 just docs-serve # preview documentation at http://localhost:8000
 ```
 
-## Agentic Files
+## Coding Agents
 
-The template includes agent-facing files so coding agents can adapt the project without losing the repository conventions.
+`AGENTS.md` contains the shared repository instructions for Codex, Google Antigravity, and Claude Code 2.1.277 or later. Claude Code uses `AGENTS.md` under its default settings when there is no local or project `CLAUDE.md` in the current directory or its parents.
 
-- `AGENTS.md` contains the shared repository rules for agents. It covers reading before editing, preserving user changes, using `uv` and `just`, keeping Python typed and documented, and running the expected checks before finishing.
-- `.claude/CLAUDE.md` is a small Claude-specific adapter. It points Claude back to `AGENTS.md` and tells it to use the same project skill as other agents.
-- `.agents/skills/minimal-python-boilerplate/SKILL.md` contains the full workflow for turning this template into a named Python application or library. It covers naming, package layout, dependencies, entry points, tests, documentation, and final verification.
-
-On Windows checkouts where symlinks are disabled, `.claude/skills` can appear as a plain file instead of a directory. In that case, agents should read the skill directly from `.agents/skills/minimal-python-boilerplate/SKILL.md`.
+`.agents/skills/minimal-python-boilerplate/SKILL.md` contains the workflow for turning the template into a named Python application or library. Codex and Antigravity discover it in `.agents/skills`. Claude Code uses the `.claude/skills` symlink. When symlinks are disabled, the agent can read `SKILL.md` directly.
 
 ## Application Entry Point
 

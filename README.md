@@ -81,7 +81,7 @@ check json...........................................(no files to check)Skipped
 pretty format json...................................(no files to check)Skipped
 fix end of files.........................................................Passed
 trim trailing whitespace.................................................Passed
-ruff (legacy alias)......................................................Passed
+ruff check...............................................................Passed
 ruff format..............................................................Passed
 ty.......................................................................Passed
 uv audit.................................................................Passed
@@ -121,12 +121,11 @@ Hello from python-minimal-boilerplate!
 
 ### Use an agent to create your project
 
-The template keeps short shared instructions in `AGENTS.md`, which Codex and GitHub Copilot can read. The full setup workflow is in `.agents/skills/minimal-python-boilerplate/SKILL.md`. Claude reads its small adapter file in `.claude/CLAUDE.md` and uses the same skill through `.claude/skills`.
+Codex, Google Antigravity (`agy`), and Claude Code 2.1.277 or later can read the shared repository instructions in `AGENTS.md`. Claude Code reads it by default when there is no local or project `CLAUDE.md` in the current directory or its parents. See the [Claude Code instructions guide](https://code.claude.com/docs/en/memory#agentsmd) for its project instruction settings.
+
+The setup workflow lives in `.agents/skills/minimal-python-boilerplate/SKILL.md`. Codex and Antigravity discover it there. Claude Code discovers it through the `.claude/skills` symlink. If the skill is missing from the list, as can happen on Windows checkouts with symlinks disabled, ask the agent to read the `SKILL.md` file directly.
 
 Ask your agent to turn the template into the Python application or library you need. The skill guides the agent through project naming, package layout, dependencies, tests, documentation, and final checks.
-
-> [!NOTE]
-> **Windows:** `.claude/skills` is a symlink to `.agents/skills`. On Windows checkouts without symlink support (`git config core.symlinks false`, the default) it appears as a plain text file and Claude will not discover the skill. Either enable symlinks (`git clone -c core.symlinks=true ...`, requires Developer Mode or admin rights) or replace the symlink with a copy of the `.agents/skills` folder.
 
 ### Build documentation
 
@@ -172,7 +171,7 @@ but still uses the Python handler. MkDocs remains an indirect dependency of
 mkdocstrings. See [Zensical's compatibility guide](https://zensical.org/docs/compatibility/mkdocs/plugins/).
 
 Dependency resolution uses a seven-day cooldown by default. The latest release
-update explicitly exempts Ruff, Zensical, and `uv_build` through
+update explicitly exempts Ruff, Ty, Zensical, its UI package, and `uv_build` through
 `tool.uv.exclude-newer-package` in `pyproject.toml`. Remove those exceptions to
 restore the cooldown for all packages once the selected releases are old enough.
 
